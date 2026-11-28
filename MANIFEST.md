@@ -15,6 +15,7 @@ Every tracked file except the checksum ledger itself is listed below. The ledger
 - `CONTRIBUTING.md`
 - `LICENSE_STATUS.md`
 - `MANIFEST.md`
+- `PROOF.md`
 - `PROVENANCE.md`
 - `README.md`
 - `REPRODUCIBILITY.md`
@@ -48,3 +49,4 @@ Every tracked file except the checksum ledger itself is listed below. The ledger
 - `visualization/render.py`
 - `visualization/torus-explorer.zip`
 - `visualization/torus.gif`
+- `visualization/version-doi.svg`
