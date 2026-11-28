@@ -1,19 +1,19 @@
-# An 840 × 6 shorthand universal torus
+# An 840 × 6 shorthand universal torus for seven-symbol permutations
 
-[![Verify torus](https://github.com/DannyExperiments/permutation-torus-840-by-6/actions/workflows/verify.yml/badge.svg)](https://github.com/DannyExperiments/permutation-torus-840-by-6/actions/workflows/verify.yml) [![Build manuscript](https://github.com/DannyExperiments/permutation-torus-840-by-6/actions/workflows/pdf.yml/badge.svg)](https://github.com/DannyExperiments/permutation-torus-840-by-6/actions/workflows/pdf.yml)
+[![Repository verification](https://github.com/DannyExperiments/permutation-torus-840-by-6/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/DannyExperiments/permutation-torus-840-by-6/actions/workflows/verify.yml) [![Exact verifier replay](https://github.com/DannyExperiments/permutation-torus-840-by-6/actions/workflows/replay.yml/badge.svg?branch=main)](https://github.com/DannyExperiments/permutation-torus-840-by-6/actions/workflows/replay.yml) [![PDF build](https://github.com/DannyExperiments/permutation-torus-840-by-6/actions/workflows/pdf.yml/badge.svg?branch=main)](https://github.com/DannyExperiments/permutation-torus-840-by-6/actions/workflows/pdf.yml)
 
-Every ordered six-permutation of the symbols 1 through 7 occurs exactly once among the cyclic 2 × 3 windows of this 840 × 6 grid. Read each window row by row and append the missing symbol to recover a permutation of seven symbols.
+Can a seven-symbol grid with 840 rows and six columns display every ordered selection of six distinct symbols in a cyclic two-by-three window? **Yes.** Each of the 5,040 origins displays a different word. This settles one dimension tuple in the classification question of Gerlach and coauthors. [Original question](https://arxiv.org/abs/2609.27583)
 
-A worked example crosses both seams. At zero-based origin (839, 5), read columns 5, 0, 1 in rows 839 and 0. The window is `5 6 4 / 3 1 2`, so the full permutation is `5 6 4 3 1 2 7`.
+[Read the paper (PDF)](paper/manuscript.pdf) · [LaTeX source](paper/manuscript.tex) · [Bibliography](paper/references.bib) · [Mathematical review](audits/MATHEMATICAL_AUDIT.md) · [Literature review](audits/LITERATURE_AUDIT.md)
 
-[Manuscript (PDF)](paper/manuscript.pdf) · [Plain grid](object/torus.txt) · [Interactive guide](visualization/index.html) · [Offline guide ZIP](visualization/torus-explorer.zip) · [Replay](REPRODUCIBILITY.md)
+The construction groups the words into 840 classes under row exchange and cyclic rotation. A perfect matching pairs the classes into 420 strips. Traversing each strip in both directions on an Euler circuit lets the rows fit together, including the last row and the first. [Grid](object/torus.txt) · [Matching certificate](construction/matching14.txt)
 
-![Rotation of the torus with its worked window marked](visualization/torus.gif)
+## A window crossing both seams
 
-The construction pairs window classes with overlapping width-six strips. A directed Euler circuit of adjacent row necklaces puts the strips in sequence. The horizontal offsets of that circuit sum to zero and close the board.
+![Rotating torus highlighting a window that crosses the horizontal and vertical seams](visualization/torus.gif)
 
-Run `sh verification/run.sh` with Python 3.9 or newer. The checker compares all 5,040 windows with the complete list, independently recomputes their mixed-radix ranks, rejects one-cell corruptions, runs a third checker based on pure tuple removal, and reconstructs the grid byte-for-byte from the matching certificate.
+Start at row 839, column 5, numbering from zero. Read columns 5, 0 and 1 of rows 839 and 0. They give **5, 6, 4** above **3, 1, 2**. The missing seventh symbol is 7. [Download the offline explorer](visualization/torus-explorer.zip) · [Illustrated guide](visualization/README.md)
 
-This gives a positive instance of the dimension question in Gerlach et al. for the tuple (840, 6; 2, 3). The paper’s Theorem 1 gives (2, 2520; 2, 3). Published cycle software also yields the width-three instance. The wider classification remains open. [Gerlach et al., arXiv:2609.27583v1](https://arxiv.org/abs/2609.27583) · [Sawada’s cycle software](https://debruijnsequence.org/db/perm)
+[Reproduce the checks](REPRODUCIBILITY.md) · [Claims and evidence](CLAIMS_EVIDENCE_MATRIX.md) · [Scope](CLAIM_SCOPE_AND_LIMITATIONS.md) · [Citation](CITATION.cff)
 
-[Claim scope](CLAIM_SCOPE_AND_LIMITATIONS.md) · [AI disclosure](AI_DISCLOSURE.md) · [Citation](CITATION.cff)
+Internally reviewed, not peer reviewed.

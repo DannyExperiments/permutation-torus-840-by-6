@@ -1,10 +1,14 @@
 # Build the manuscript
 
-The LaTeX edition uses an ordinary article class with geometry, amsmath, amssymb, amsthm and hyperref.
+The checked-in PDF is typeset from `manuscript.tex` and `references.bib`. It uses the AMS article class, 11-point text on A4 paper and one-inch margins.
+
+From a fresh copy of this directory, run:
 
 ```sh
-cd paper
-latexmk -pdf -halt-on-error manuscript.tex
+pdflatex -halt-on-error manuscript.tex
+bibtex manuscript
+pdflatex -halt-on-error manuscript.tex
+pdflatex -halt-on-error manuscript.tex
 ```
 
-The local PDF is generated from the same manuscript text with `python3 paper/render_preview.py` and ReportLab. It uses a distinct layout, based on the bundled ReportLab runtime. The local TeX resource cache lacks `article.cls`. The LaTeX build is specified in CI and is pending execution.
+Tectonic with a compatible TeX Live bundle also runs BibTeX and the required cross-reference passes. The local review build uses Tectonic. GitHub Actions compiles the same sources using TeX Live and latexmk. The final log should contain no undefined citations or references and no overfull boxes.

@@ -1,12 +1,50 @@
-# Repository contents
+# Repository inventory
 
-| Path | Contents |
-| --- | --- |
-| `object/torus.txt` | Explicit 840 × 6 array with six space-separated integers per row |
-| `construction/` | Matching certificate, finite construction and optional search |
-| `verification/` | Three exhaustive window checks and bit-for-bit replay |
-| `paper/` | Manuscript PDF, LaTeX source and local rendering instructions |
-| `visualization/` | Offline illustrated guide, GIF and generator |
-| `audits/` | Mathematical and primary-source reviews |
-| `release/METADATA.md` | Six-file deposit record |
-| `SHA256SUMS.txt` | File integrity manifest |
+Every tracked file except the checksum ledger itself is listed below. The ledger hashes this inventory.
+
+- `.gitattributes`
+- `.github/workflows/pdf.yml`
+- `.github/workflows/replay.yml`
+- `.github/workflows/verify.yml`
+- `.gitignore`
+- `ABOUT.md`
+- `AI_DISCLOSURE.md`
+- `CITATION.cff`
+- `CLAIMS_EVIDENCE_MATRIX.md`
+- `CLAIM_SCOPE_AND_LIMITATIONS.md`
+- `CONTRIBUTING.md`
+- `LICENSE_STATUS.md`
+- `MANIFEST.md`
+- `PROVENANCE.md`
+- `README.md`
+- `REPRODUCIBILITY.md`
+- `SECURITY.md`
+- `STATUS.md`
+- `audits/LITERATURE_AUDIT.md`
+- `audits/MATHEMATICAL_AUDIT.md`
+- `construction/lift.py`
+- `construction/matching14.txt`
+- `construction/model.py`
+- `construction/search.py`
+- `formalization/STATUS.md`
+- `object/torus.txt`
+- `paper/BUILD.md`
+- `paper/BUILD_RECEIPT.json`
+- `paper/SOURCE_TO_MANUSCRIPT_COMPARISON.md`
+- `paper/manuscript.pdf`
+- `paper/manuscript.tex`
+- `paper/references.bib`
+- `release/METADATA.md`
+- `release/REVIEW_NOTES.md`
+- `scripts/check_presentation.py`
+- `scripts/verify_repository.py`
+- `verification/check_independent.py`
+- `verification/check_rank.py`
+- `verification/check_tuples.py`
+- `verification/run.sh`
+- `visualization/README.md`
+- `visualization/guide.template.html`
+- `visualization/index.html`
+- `visualization/render.py`
+- `visualization/torus-explorer.zip`
+- `visualization/torus.gif`

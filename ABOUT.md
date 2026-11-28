@@ -1,5 +1,3 @@
 # About this research
 
-An explicit 840 × 6 shorthand universal torus for seven-symbol permutations with cyclic 2 × 3 windows, with a matching certificate, independent checks, and an offline explorer.
-
-**Topics** · combinatorics · universal tori · de Bruijn tori · shorthand permutations · exact cover · Euler circuits · computational mathematics
+A seven-symbol 840 × 6 torus whose cyclic 2 × 3 windows enumerate all 5,040 injective six-letter words, with a matching certificate and exact reconstruction.

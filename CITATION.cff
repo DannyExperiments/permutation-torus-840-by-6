@@ -1,12 +1,14 @@
 cff-version: 1.2.0
-message: "To cite this research, use the information below."
-title: "An 840 × 6 shorthand universal torus for seven-symbol permutations"
+message: "For this private review version, cite the repository commit you examined."
 type: software
+title: "An 840 × 6 shorthand universal torus for seven-symbol permutations"
 authors:
-  - name: DannyExperiments
+  - name: "DannyExperiments"
+repository-code: "https://github.com/DannyExperiments/permutation-torus-840-by-6"
 keywords:
-  - combinatorics
-  - universal tori
-  - shorthand permutations
-  - Euler circuits
-  - reproducible computational mathematics
+  - "shorthand universal torus"
+  - "permutation universal cycles"
+  - "dimension classification"
+  - "Euler circuits"
+  - "perfect matching"
+  - "finite construction"
