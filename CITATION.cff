@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "To cite this research, use the information below."
+title: "An 840 × 6 shorthand universal torus for seven-symbol permutations"
+type: software
+authors:
+  - name: DannyExperiments
+keywords:
+  - combinatorics
+  - universal tori
+  - shorthand permutations
+  - Euler circuits
+  - reproducible computational mathematics

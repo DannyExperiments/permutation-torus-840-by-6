@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Explore the 840 × 6 permutation torus</title>
+<style>
+:root{color-scheme:dark;background:#101724;color:#f0f3f8;font:17px/1.55 system-ui,sans-serif}
+body{margin:0 auto;max-width:960px;padding:25px}h1{font:48px/1.03 Georgia,serif;margin:12px 0}
+h2{font-size:21px;margin-bottom:8px}p{max-width:68ch}
+main{display:grid;grid-template-columns:1.3fr 1fr;gap:26px;align-items:start}
+canvas{display:block;width:100%;height:auto;background:#182337;border-radius:12px}
+button,input{font:inherit;color:inherit;background:#25344b;padding:2px 8px;border:1px solid #7689a7;border-radius:4px}
+button{cursor:pointer}input{width:4em} label{display:inline-block;margin-right:8px}
+table{border-spacing:4px;margin-top:10px}td,th{text-align:center;padding:3px 9px}
+td{color:#131825;border:2px solid #fff;background:#e6edf6;border-radius:4px;font-weight:700}
+small,.muted{color:#bac9dd}
+@media(max-width:700px){main{grid-template-columns:1fr}h1{font-size:36px}}
+</style>
+<header>
+<h1>Explore the permutation torus</h1>
+<p>At each of the 5,040 origins, read three cells across the chosen row, then three directly below. Append the one missing symbol to get a permutation of 1–7.</p>
+</header>
+<main>
+<section>
+<canvas id="torus" width="610" height="390" aria-label="A rotatable schematic of the two cyclic coordinates"></canvas>
+<p><button id="rotate" type="button">Pause rotation</button> <small>The mesh samples the long direction. The six highlighted markers show the selected window's relative location.</small></p>
+</section>
+<section>
+<h2>Choose a window origin</h2>
+<label>Row <input type="number" min="0" max="839" value="839" id="row"></label>
+<label>Column <input type="number" min="0" max="5" value="5" id="col"></label>
+<p><button type="button" id="seam">Show both seams</button> <button type="button" id="next">Next origin</button></p>
+<table aria-label="Exact selected window"><thead id="columns"></thead><tbody id="cells"></tbody></table>
+<p id="word" aria-live="polite"></p>
+<p class="muted">Row 839 wraps to 0. Column 5 wraps to 0.</p>
+</section>
+</main>
+<script>
+const grid=__GRID_DATA__;
+const row=document.querySelector("#row"), col=document.querySelector("#col");
+const context=document.querySelector("#torus").getContext("2d");
+const colors=["#ed8e76","#f0c36d","#8ec8a2","#7eb8e8","#bda7ee","#f0a3c9","#e0ebf6"];
+let i=839,j=5,angle=0,animate=!window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function setWindow(){
+  if(row.value==="" || col.value==="") return;
+  i=((Math.trunc(+row.value)%840)+840)%840; j=((Math.trunc(+col.value)%6)+6)%6;
+  row.value=i;col.value=j;
+  const rows=[i,(i+1)%840], cols=[j,(j+1)%6,(j+2)%6];
+  const values=rows.flatMap(a=>cols.map(b=>grid[a][b]));
+  const missing=colors.findIndex((_,k)=>!values.includes(k+1))+1;
+  document.querySelector("#columns").innerHTML="<tr><th></th>"+cols.map(c=>"<th>"+c+"</th>").join("")+"</tr>";
+  document.querySelector("#cells").innerHTML=rows.map(a=>"<tr><th>"+a+"</th>"+cols.map(b=>"<td style='background:"+colors[grid[a][b]-1]+"'>"+grid[a][b]+"</td>").join("")+"</tr>").join("");
+  document.querySelector("#word").textContent="Permutation  ("+[...values,missing].join(", ")+")";
+  render();
+}
+function project(u,v){
+  const tau=2*Math.PI, t=tau*u+angle, s=tau*v;
+  const x=(145+58*Math.cos(s))*Math.cos(t);
+  const y=(145+58*Math.cos(s))*Math.sin(t), z=58*Math.sin(s);
+  return [305+x,195+.58*y-.82*z,.82*y+.58*z];
+}
+function path(points,color){
+  context.strokeStyle=color;context.beginPath();context.moveTo(...points[0].slice(0,2));
+  for(const point of points.slice(1)) context.lineTo(...point.slice(0,2));
+  context.stroke();
+}
+function render(){
+  context.clearRect(0,0,610,390);
+  for(let c=0;c<6;c++) path(Array.from({length:97},(_,a)=>project(a/96,c/6)),c===0?"#65a9da":"#55708a");
+  for(let r=0;r<36;r++) path(Array.from({length:49},(_,b)=>project(r/36,b/48)),r===0?"#65a9da":"#344b65");
+  for(let a=0;a<2;a++) for(let b=0;b<3;b++){
+    const r=(i+a)%840,c=(j+b)%6,[x,y]=project(r/840,c/6);
+    context.fillStyle=colors[grid[r][c]-1];
+    context.beginPath();context.arc(x+(a?7:-7),y+(a?6:-6),6,0,2*Math.PI);context.fill();
+  }
+}
+row.addEventListener("change",setWindow);col.addEventListener("change",setWindow);
+document.querySelector("#seam").onclick=()=>{row.value=839;col.value=5;setWindow();};
+document.querySelector("#next").onclick=()=>{row.value=i+(j===5?1:0);col.value=j+1;setWindow();};
+const toggle=document.querySelector("#rotate");
+toggle.textContent=animate?"Pause rotation":"Rotate torus";
+toggle.onclick=()=>{animate=!animate;toggle.textContent=animate?"Pause rotation":"Rotate torus";};
+let previous=0;
+function frame(time){if(animate){angle+=(previous?Math.min(time-previous,45):0)/5000;render();}previous=time;requestAnimationFrame(frame);}
+setWindow();requestAnimationFrame(frame);
+</script>
+</html>

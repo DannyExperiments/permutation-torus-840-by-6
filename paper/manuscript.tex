@@ -1,0 +1,73 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{An $840\times6$ shorthand universal torus\\for seven-symbol permutations}
+\author{DannyExperiments}
+\date{November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a cyclic $840\times6$ array whose $2\times3$ windows contain every ordered selection of six distinct symbols from seven exactly once. Its entries and a smaller construction certificate accompany this paper. The construction pairs classes of windows using width-six strips and joins those strips along a phase-lifted Euler circuit. This gives a positive instance of the dimension question for shorthand universal tori posed by Gerlach et al.
+\end{abstract}
+
+\section{The instance}
+For a positive integer $L$ write $\mathbb Z_L=\mathbb Z/L\mathbb Z$. For an array $A$ on $\mathbb Z_R\times\mathbb Z_C$, read its window at $(i,j)$ in row-major order, using both coordinates modulo their dimensions. A shorthand permutation over $[7]=\{1,\ldots,7\}$ is an ordered list of six distinct elements of $[7]$. Appending its missing symbol produces the corresponding full permutation.
+
+\begin{theorem}
+There is an array $A$ on $\mathbb Z_{840}\times\mathbb Z_6$ whose cyclic $2\times3$ windows are precisely the $7!=5040$ shorthand permutations, each once.
+\end{theorem}
+
+Gerlach et al.\ prove a general two-row theorem, which at seven symbols gives $(R,C;r,c)=(2,2520;2,3)$, and tabulate the five-symbol case with $2\times2$ windows \cite{twori}. Their introduction asks for the admissible dimension tuples, following Graham's permutation-array question \cite[Problem 480, Question 2]{problems}. A width-three fold of published shorthand cycle software yields a second seven-symbol shape, $1680\times3$, as can be checked by scanning the resulting array \cite{generator}. The shape here has both dimensions strictly larger than the corresponding window dimensions. The cited two-row construction returns four matching blocks of length 630 along the same two rows, and the proof relies on the vertical wrap exchanging those rows.
+
+\section{Direct finite certificate}
+The accompanying \texttt{object/torus.txt} contains one row per line, with six space-separated entries. To check it, loop over $(i,j)\in\mathbb Z_{840}\times\mathbb Z_6$ and form
+\[
+w(i,j)=(A_{i,j},A_{i,j+1},A_{i,j+2},
+        A_{i+1,j},A_{i+1,j+1},A_{i+1,j+2}).
+\]
+The direct checker compares the histogram of these tuples with the histogram in which every ordered selection of six symbols occurs once. The rank checker deletes each chosen symbol from the ordered list of unused ones and accumulates the respective mixed-radix index with radices $7,6,5,4,3,2$. It checks that every index $0$ through $5039$ occurs once. Both checks count 5040 valid origins. They also reject their respective one-cell corruption controls.
+
+For example, the final row is $(6,4,5,7,4,5)$ and the first row is $(1,2,3,1,2,3)$. From zero-based origin $(839,5)$, the two seams give
+\[
+\begin{array}{c|ccc}
+ & 5 & 0 & 1\\\hline
+839 &5&6&4\\
+0 &3&1&2
+\end{array}
+\quad\longrightarrow\quad (5,6,4,3,1,2,7).
+\]
+
+\section{Construction from paired classes}
+Write a shorthand word as a $2\times3$ array $B$. Rotate both triples simultaneously and optionally interchange the two rows. This action of $\mathbb Z_3\times\mathbb Z_2$ is free because all six entries are distinct. There are 840 classes.
+
+Choose a column and obtain $B'$ by either swapping the two entries in that column or replacing one entry by the missing symbol. The strip $[B\mid B']$ is a $2\times6$ array. For each of the three starting columns modulo three, the two starts three columns apart expose the two versions of the changed column. All other columns coincide with the corresponding cyclic rotations of $B$ and $B'$. Taking both row orders therefore produces the two full classes, each once. The classes are distinct: the replacement changes the symbol set, and a single swap leaves two of the three columns fixed while a nontrivial class rotation or full row interchange cannot.
+
+The data file \texttt{construction/matching14.txt} lists 420 pairs of canonical class representatives. The reconstruction enumerates the permitted strips, checks that each listed pair has a strip and that all 840 classes occur once, and extracts the upper and lower rows of each strip. The selected pairs were found by a finite exact-cover search invariant under the fourteen relabelings $x\mapsto \pm x+b$ modulo seven. The listed pairs suffice for checking or reconstruction.
+
+\section{Joining the strips}
+Treat two rows of length six as equivalent if one is a cyclic rotation of the other. Make these row necklaces vertices of a multigraph, with each selected strip giving an edge between its row necklaces. For the listed matching the graph has 294 vertices and is connected, as checked by traversing all edges. Replace each edge with a forward and a reverse arc. The resulting directed graph has equal indegree and outdegree at each vertex and admits an Euler circuit.
+
+Choose a representative row for each necklace. For a strip whose upper and lower rows are rotations of its representatives by $a,b\in\mathbb Z_6$, label the forward arc by $b-a$ and the reverse arc by $a-b$. Choose any available phase if a representative is periodic. Start with phase zero, and traverse the Euler circuit, adding each arc label and writing the representative at the current phase before following the arc. At every step the two written rows differ from the prescribed directed strip only by a common rotation. Each arc occurs once, and the sum of its labels is zero since every label comes with its opposite. The final step therefore closes to the initial row. Each strip supplies its six windows in each row order across its two arcs; the matching partitions the 840 classes. The output has 840 rows and every required window exactly once.
+
+\section{Scope}
+The theorem decides one dimension tuple and, by transposition, its transposed tuple. Under ordinary row-major width-six folding of a shorthand cycle, a shared symbol in adjacent rows would have to lie in opposite columns, since the other circular distances fit in a width-three window. The last three symbols of any row would then have to recur three positions later in the cycle if present in the next row. That recurrence is impossible in a shorthand cycle. The next row would need six distinct symbols from the four remaining symbols.
+
+We found no earlier explicit witness or general theorem covering the exact shape in the sources reviewed. This assessment is bounded by the public literature and software search. The wider dimension classification remains open.
+
+\begin{thebibliography}{9}
+\bibitem{twori}
+T. Gerlach, E. Hartung, P. Herkenrath, J. Sawada and A. Williams.
+Shorthand universal tori for permutations: Existence, symmetry, and generation of twori.
+\href{https://arxiv.org/abs/2609.27583}{arXiv:2609.27583v1}, 2026.
+\bibitem{problems}
+B. Jackson, B. Stevens and G. Hurlbert.
+Research problems on Gray codes and universal cycles.
+\emph{Discrete Mathematics}, 309 (2009), 5341--5348.
+\href{https://doi.org/10.1016/j.disc.2009.04.002}{doi:10.1016/j.disc.2009.04.002}.
+\bibitem{generator}
+J. Sawada.
+\href{https://debruijnsequence.org/db/perm}{The de Bruijn Sequence and Universal Cycle page: permutations}.
+\end{thebibliography}
+\end{document}
